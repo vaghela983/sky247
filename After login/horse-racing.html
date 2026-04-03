@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horse Racing - SKYEXCH</title>
+  <link rel="SHORTCUT ICON" type="image/x-icon" href="../images/favicon_skyEX.png" />
+  <link rel="icon" type="image/x-icon" href="../images/favicon_skyEX.png" />
+  <link rel="bookmark" href="../images/favicon_skyEX.png" />
+  <!-- Bootstrap 5 CSS -->
+  <link href="../css/bootstrap-css/bootstrap.min.css" rel="stylesheet" />
+  <link href="..//css/bootstrap-css/bootstrap-reboot.min.css" rel="stylesheet" />
+  <!--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+  <link rel="stylesheet" type="text/css" href="../css/skyexchange.css" />
+  <link rel="stylesheet" type="text/css" href="mobile-css/skyexchange.css"
+		media="screen and (max-width: 768px)">
+  <link rel="stylesheet" type="text/css" href="css/theme_h2h.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" type="text/css" href="fullMarkets_files/mobile-view.css" />
+  <style>
+    /* Desktop View: >= 769px */
+		@media only screen and (min-width: 769px) {
+
+			.luckco7-frame,
+			.nav-mobile {
+				display: none;
+			}
+		}
+    @media only screen and (max-width: 768px){
+      .full-wrap a{
+      line-height: 20px !important;
+    }
+    }
+
+    :root {
+      --yellow: #f2b705;
+      --dark: #1a1a1a;
+      --dark2: #2c2c2c;
+      --navdark: #0d2f44;
+      --line: #d7d7d7;
+      --light: #f4f4f4;
+      --panel: #ffffff;
+      --tab: #d6d6d6;
+      --blue: #1678c2;
+      --green: #4caf50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #111;
+    }
+
+    /* =================== TOP HEADER =================== */
+    .top-header {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(#3a3a3a, #111);
+      padding: 0 10px;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      background: #111;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo:before,
+    .logo:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 8px;
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    .logo:before {
+      transform: translate(-50%, -50%) rotate(35deg);
+    }
+
+    .logo:after {
+      transform: translate(-50%, -50%) rotate(-35deg);
+    }
+
+    .brand {
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .search {
+      width: 280px;
+      height: 26px;
+      border-radius: 3px;
+      border: 1px solid #444;
+      padding: 0 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .right-header {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .refresh {
+      width: 22px;
+      height: 22px;
+      border-radius: 3px;
+      background: #2f2f2f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 900;
+      border: 1px solid #444;
+    }
+
+    /* =================== PAGE GRID =================== */
+    .page {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      min-height: calc(100vh - 82px);
+    }
+
+    /* LEFT MENU */
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--line);
+      height: 100%;
+    }
+
+    .side-head {
+      background: #111;
+      color: #fff;
+      font-weight: 900;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .side-item {
+      padding: 6px 10px;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+      color: #111;
+      text-decoration: none;
+      display: block;
+    }
+
+    .side-item.active {
+      background: #111;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .side-item.gray {
+      background: #e7e7e7;
+      font-weight: 900;
+    }
+
+    /* CENTER */
+    .content {
+      background: #f1f1f1;
+      padding: 0;
+      overflow: auto;
+    }
+
+    /* NEWS BAR */
+    .news-bar {
+      height: 24px;
+      background: var(--navdark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #09202c;
+    }
+
+    .news-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0a2635;
+      height: 100%;
+      padding: 0 10px;
+      font-weight: 900;
+      font-size: 13px;
+      border-right: 1px solid #08202c;
+    }
+
+    .news-scroll {
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .news-track {
+      display: flex;
+      white-space: nowrap;
+      position: absolute;
+      height: 100%;
+      align-items: center;
+      animation: mar 18s linear infinite;
+    }
+
+    .news-track span {
+      padding: 0 60px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    @keyframes mar {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /*under news scroll*/
+    .upcoming-list {
+      margin-bottom: 0px;
+    }
+
+    /* BANNER */
+    .banner1 {
+      height: 160px;
+      background: url("../images/KV05.jpg") center/cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* NEXT RACE BAR */
+    .next-race {
+      background: #e9f3fb;
+      border-bottom: 1px solid var(--line);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #d6e3ef;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .next-links {
+      background: #fff;
+      padding: 6px 1px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .next-links a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 0;
+      padding: 10px 0 0;
+      background: #f1f1f1;
+    }
+
+    .tab {
+      min-width: 111px !important;
+      width: 15% !important;
+      padding: 7px 18px;
+      border: 1px solid #9aa9b5;
+      border-bottom: 0;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #111;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .tab.active {
+      background: #2c3f4d;
+      color: #fff;
+    }
+
+    /* PANELS */
+    .panel {
+      margin: 0 0 10px;
+      border: 1px solid #9aa9b5;
+      background: #fff;
+    }
+
+    .panel-title {
+      background: #2c3f4d;
+      color: #fff;
+      font-weight: 900;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-content {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .panel-content a {
+      color: #1678c2;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .times {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .time-link {
+      color: #1678c2;
+      font-size: 11px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .time-box {
+      background: #56b344;
+      color: #fff;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* BETSLIP */
+    .betslip {
+      border-left: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .betslip-head {
+      background: #2c3f4d;
+      color: #fff;
+      padding: 8px 10px;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .betslip-body {
+      padding: 14px 10px;
+      font-size: 12px;
+      text-align: center;
+      color: #111;
+    }
+
+    /* Menu Highlighting */
+    .menu a.active-menu {
+      background: #f8d476 !important;
+      color: #000 !important;
+      font-weight: 900;
+    }
+
+    /* Custom Scroll for Desktop Center Content */
+    @media screen and (min-width: 992px) {
+      body {
+        overflow: hidden;
+      }
+
+      .page {
+        height: calc(100vh - 82px);
+        min-height: 0 !important;
+        overflow: hidden;
+      }
+
+      .sidebar,
+      .content,
+      .betslip {
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      /* Scrollbar styling for Webkit */
+      .content::-webkit-scrollbar,
+      .sidebar::-webkit-scrollbar,
+      .betslip::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .content::-webkit-scrollbar-track,
+      .sidebar::-webkit-scrollbar-track,
+      .betslip::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      .content::-webkit-scrollbar-thumb,
+      .sidebar::-webkit-scrollbar-thumb,
+      .betslip::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+      }
+
+      .content::-webkit-scrollbar-thumb:hover,
+      .sidebar::-webkit-scrollbar-thumb:hover,
+      .betslip::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+    }
+
+        /*Lucko7-frame*/
+    .luckco7-frame {
+      width: 100vw;
+      position: fixed;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      background-color: unset;
+      box-shadow: none;
+      transition: all .3s ease-out;
+      visibility: hidden;
+      bottom: -20px;
+      opacity: 0;
+    }
+
+    .luckco7-frame-active {
+      visibility: visible;
+      opacity: 1;
+      bottom: 0;
+    }
+
+    .lobby-header {
+      width: 100%;
+      position: absolute;
+    }
+
+    video {
+      object-fit: contain;
+      overflow-clip-margin: content-box;
+      overflow: clip;
+    }
+
+    .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .7);
+    z-index: 99;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn .5s ease;
+}
+  </style>
+</head>
+
+<body>
+  <!-- Top start -->
+  <div class="top">
+    <div class="header full-wrap">
+      <h1><a href="/">SKYEXCHANGE </a></h1>
+
+      <div id="searchWrap" class="search-wrap" style="display: block">
+        <div>
+          <input id="searchInput" class="search-input form-control form-control-sm" type="text"
+            placeholder="Search Events" />
+          <button id="searchClear" class="search-clear" style="display: none"></button>
+        </div>
+        <div id="searchResult" class="suggestion-wrap" style="display: none">
+          <ul id="searchList">
+            <li id="noMatching" style="display: none">
+              <p class="no-matching">No events found matching ...</p>
+            </li>
+            <li id="resultTemplate" style="display: none">
+              <a></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tv-bet">
+        <a id="open-bets-btn" class="a-open_bets ui-link" onclick="openOpenBets()">
+          <img src="../images/transparent.gif" alt="Bets" /> Bets
+        </a>
+      </div>
+
+      <!-- <div class="header-right-bar">
+          <div class="balance-box">
+            <span>Main Balance</span>
+            <strong>&nbsp PTH 0.00 &nbsp</strong>
+
+            <span>Exposure &nbsp</span>
+            <strong id="exposureAmount">0.00 &nbsp</strong>
+
+            <button class="btn-plus">+3</button>
+
+            <button class="btn-refresh" onclick="refreshBalance()">⟳</button>
+          </div>
+          <button class="btn-account" id="accountPopup" style="cursor: pointer;">
+            My Account <span class="arrow">▼</span>
+            
+          </button>
+        </div> -->
+
+      <!-- header right bar start -->
+      <ul class="account-wrap">
+        <li class="main-wallet">
+          <!-- -->
+          <a id="multiWallet" href="#multiBalancePop" class="a-wallet">
+            <ul id="accountCredit">
+              <li>
+                <span>Main Balance</span> <span id="betCredit">PTH 0.00</span>
+              </li>
+              <li>
+                <span>Exposure</span> <span id="totalExposure">0.00</span>
+              </li>
+              <li class="nums">+<span id="vendorQuantity">3</span></li>
+            </ul>
+            <!-- show wallet-->
+            <div class="wallet-detail" id="multiBalancePop">
+              <div class="wallet-detail-group">
+                <dl class="wallet-detail-content">
+                  <dt>Main Balance</dt>
+                  <dd class="wallet-balance-num">
+                    <span class="badge-currency" id="currency">USD</span><span id="mainBalance">0.00</span>
+                  </dd>
+                  <dd class="wallet-exposure">
+                    Exposure <span id="mainExposure">0.00</span>
+                  </dd>
+                </dl>
+              </div>
+              <div id="walletContent" class="wallet-detail-group"></div>
+              <div id="walletTemp" class="wallet-detail-group" style="display: none">
+                <dl id="tempDl" class="wallet-detail-content">
+                  <dt id="vendorTitle">Housie Balance</dt>
+                  <dd class="wallet-balance-num">
+                    <span class="badge-currency" id="vendorCurrency">USD</span><span id="vendorBalance">$ 0.00</span>
+                  </dd>
+                  <dd class="wallet-recall">
+                    <button class="btn-recall" id="recall">Recall</button>
+                  </dd>
+                </dl>
+                <dl id="recallAllDl" class="wallet-detail-content">
+                  <dd class="align-R">
+                    <button class="btn-recall" id="recallAll">
+                      Recall All
+                    </button>
+                  </dd>
+                </dl>
+              </div>
+              <div class="btn-box">
+                <button class="btn" onclick="location.href = 'javascript:history.back();'">
+                  Close
+                </button>
+              </div>
+            </div>
+
+            <p class="loading-bar" id="menuRefreshLoading" style="display: none">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </p>
+          </a>
+          <a id="menuRefresh" class="a-refresh" href="#" title="Refresh Main Wallet"><img
+              src="../images/transparent.gif" /></a>
+        </li>
+
+        <li class="account" style="display:">
+          <a id="accountPopup" style="cursor: pointer">My Account </a>
+
+          <ul id="account_pop" style="display: none">
+            <li>
+              <h4>
+                <span>ndtv9963</span>
+              </h4>
+              <span class="gmt" title="Time Zone">GMT+5:30</span>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">My Profile </a>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">Balance Overview </a>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">Account Statement </a>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">My Bets </a>
+            </li>
+            <li>
+              <a href="#" target="_blank">Bets History </a>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">Profit &amp; Loss </a>
+            </li>
+
+            <li>
+              <a href="#" target="_blank">Activity Log </a>
+            </li>
+
+            <li class="logout">
+              <a id="logout">LOGOUT<img src="../images/transparent.gif" /></a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <!-- header right bar end -->
+
+      <div class="header-right-bar-mobile">
+        <div class="balance-box">
+          <ul style="list-style: none">
+            <li>
+              <span>Main <strong>PTH &nbsp; 0.00 </strong></span>
+            </li>
+
+            <li>
+              <span>Exposure
+                <strong id="exposureAmount">0.00 &nbsp;&nbsp;</strong></span>
+            </li>
+          </ul>
+
+          <button class="btn-plus">+3</button>
+
+          <button class="btn-refresh" onclick="refreshBalance()">⟳</button>
+        </div>
+      </div>
+      <div class="img-bg">
+        <div class="btn-setting">
+          <img src="../images/transparent.gif" alt="setting-gear" width="18px" height="18px" />
+        </div>
+      </div>
+    </div>
+    <!-- OPEN BETS PANEL -->
+    <div id="openBetsPanel" class="openbets-panel">
+      <div class="openbets-header">
+        <span class="openbets-title">⚙ Open Bets</span>
+        <button class="openbets-close" onclick="closeOpenBets()">✕</button>
+      </div>
+
+      <div class="openbets-body">
+        <!-- Empty for now -->
+      </div>
+    </div>
+
+    <!-- Menu Wrap -->
+    <div class="menu-wrap">
+      <div class="full-wrap">
+        <ul id="tabMenu" class="menu nav nav-pills">
+          <li>
+            <a id="menu_Home" href="index.html" neua="Home" class="active-menu">Home
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_InPlay" href="in-play.html" neua="In-Play">In-Play
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_MultiMarkets" href="multi-markets.html" neua="Multi Markets">Multi Markets
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_CRICKET" href="cricket.html" class="nav-link">
+              <span id="tagLive" class="tag-live" style=""><strong></strong>2</span>
+              Cricket
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_SOCCER" href="soccer.html">
+              <span id="tagLive" class="tag-live" style=""><strong></strong>0</span>
+              Soccer
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_TENNIS" href="tennis.html" class="nav-link">
+              <span id="tagLive" class="tag-live" style=""><strong></strong>8</span>
+              Tennis
+            </a>
+          </li>
+
+          <li ui-use="sportradar_virtual_sports">
+            <a class="" href="#" neua="Virtual Cricket"> Virtual Cricket </a>
+          </li>
+
+          <!-- <li ui-use="sportradar_virtual_sports">
+              <a
+                class=""
+                href="javascript:CommonTransferWalletHandler.openDepositPage('1', 'BetRadar', 'SPORTRADAR', '', 'SPORTRADAR_VIRTUAL_001', '', true)"
+                neua="Virtual Cricket"
+              >
+                Virtual Cricket
+              </a>
+            </li> -->
+
+          <li>
+            <a id="menu_E_SOCCER" href="e-soccer.html" class="nav-link">
+              <span id="tagLive" class="tag-live" style=""><strong></strong>7</span>
+              E-Soccer
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_Horse_Racing" href="horse-racing.html" class="nav-link">
+              Horse-Racing
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_Casino" href="casino.html" class="casino tag-new">
+              Casino
+            </a>
+          </li>
+
+          <li>
+            <a id="menu_Result" href="result.html" class="nav-link">
+              Result
+            </a>
+          </li>
+        </ul>
+
+        <ul class="setting-wrap">
+          <li class="time_zone"><span>Time Zone :</span> GMT+5:30</li>
+          <li>&nbsp&nbsp&nbsp</li>
+
+          <li>
+            <a id="oneClickSetting" class="one_click" style="cursor: pointer; display: none"><img
+                src="../images/transparent.gif" />One Click Bet
+            </a>
+          </li>
+
+          <li>
+            <a id="slipSet" class="setting" style="cursor: pointer">Setting <img src="../images/transparent.gif" /></a>
+          </li>
+        </ul>
+
+        <div id="set_pop" class="slip_set-pop" style="display: none">
+          <div id="coinList" class="set-content">
+            <dl class="odds-set">
+              <dd class="col-defult">
+                <label for="defult_stake"><strong>Default stake </strong></label>
+                <input id="userCoin" class="stake-input form-control form-control-sm" type="text" maxlength="7"
+                  value="" />
+              </dd>
+            </dl>
+
+            <dl id="stakeSet" class="stake-set">
+              <dt>Stake</dt>
+              <dd>
+                <a id="coin_1" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">10</a>
+              </dd>
+              <dd>
+                <a id="coin_2" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">30</a>
+              </dd>
+              <dd>
+                <a id="coin_3" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">50</a>
+              </dd>
+              <dd>
+                <a id="coin_4" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">100</a>
+              </dd>
+              <dd>
+                <a id="coin_5" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">200</a>
+              </dd>
+              <dd>
+                <a id="coin_6" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">300</a>
+              </dd>
+              <dd>
+                <a id="coin_7" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">500</a>
+              </dd>
+              <dd>
+                <a id="coin_8" style="cursor: pointer" class="btn btn-outline-secondary btn-sm">1000</a>
+              </dd>
+              <dd class="col-edit">
+                <a id="edit" class="btn-edit">Edit <img src="../images/transparent.gif" /></a>
+              </dd>
+            </dl>
+            <dl id="editCustomizeStakeList" class="stake-set" style="display: none">
+              <dt>Stake</dt>
+              <dd>
+                <input id="stakeEdit_1" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_2" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_3" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_4" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_5" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_6" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_7" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd>
+                <input id="stakeEdit_8" class="stake_edit-input" type="text" value="" maxlength="7" />
+              </dd>
+              <dd class="col-edit">
+                <a id="ok" class="btn-send btn btn-primary btn-sm">OK</a>
+              </dd>
+            </dl>
+
+            <dl class="odds-set">
+              <dt>Odds</dt>
+              <dd>
+                <input id="enableSparkCheck" type="checkbox" class="form-check-input" /><label
+                  for="enableSparkCheck">Highlight when odds change
+                </label>
+              </dd>
+            </dl>
+
+            <dl class="odds-set">
+              <dt>FancyBet</dt>
+              <dd>
+                <input id="fancyBetAcceptAnyOddsCheckBox" type="checkbox" /><label for="fancy_odd">Accept Any Odds
+                </label>
+              </dd>
+            </dl>
+
+            <dl class="odds-set">
+              <dt>SportsBook</dt>
+              <dd>
+                <input id="sportsBookAcceptAnyOddsCheckBox" type="checkbox" class="form-check-input" /><label>Accept Any
+                  Odds </label>
+              </dd>
+            </dl>
+
+            <dl class="odds-set">
+              <dt>Win Selection forecast</dt>
+              <dd>
+                <input id="withCommCheckBox" type="checkbox" checked /><label for="withCommCheckBox">With
+                  Commission</label>
+              </dd>
+            </dl>
+            <ul class="btn-wrap">
+              <li>
+                <a id="closeSet" class="btn" style="cursor: pointer">Cancel
+                </a>
+              </li>
+              <li class="col-send">
+                <a id="coinSave" class="btn-send" style="cursor: pointer">Save
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Top end -->
+
+   <div id="common_transfer_to_go" class="overlay">
+      <div id="commonDialogWrap" class="dialog-wrap-w transfer-wrap-slider">
+        <a id="closeCommonDepositModal" class="close">Close</a>
+        <div class="transfer-title">
+          <h2 id="commonTitle"></h2>
+        </div>
+        <div class="available-wrap">
+          <h4>
+            <span>Main Balance</span>
+            <label id="commonPlayerBalance"></label>
+          </h4>
+          <h4>
+            <span id="commonVendorBalanceTitle">Balance</span>
+            <label id="commonPlayerVendorBalance"></label>
+          </h4>
+        </div>
+        <div class="transfer-content">
+          <div class="amount-input">
+            <input
+              type="text"
+              id="commonDeposit"
+              class="form-control"
+              onclick=""
+              maxlength="8"
+              placeholder="Amount"
+              onkeyup="return CommonTransferWalletHandler.validatePageNumber(this)"
+            />
+          </div>
+          <ul class="slider">
+            <li id="commonZeroBtn">0</li>
+            <li class="col-slider">
+              <div class="balance-percent">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+              <input
+                id="commonSlideBar"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+              />
+            </li>
+            <li id="commonMaxBtn">Max</li>
+          </ul>
+        </div>
+        <p id="commonErrorMsg" class="error"></p>
+        <div class="btn-wrap">
+          <a id="commonCancelBtn" class="btn btn-secondary" href="#">Cancel</a>
+          <a
+            id="openResetPasswordBtn"
+            class="btn btn-warning"
+            href="#reset-wrap_pop"
+            style="display: none"
+            >Reset Password</a
+          >
+          <a id="commonDepositAndLogin" class="btn-send btn btn-success"
+            >Transfer and Enter</a
+          >
+        </div>
+
+        <p id="vendorRules" class="rules" style="display: none"></p>
+      </div>
+
+      <div
+        id="vendorResetPasswordDiv"
+        class="dialog-wrap-w transfer-wrap-slider reset-wrap"
+        style="display: none"
+      >
+        <a id="closeVendorResetPasswordDiv" class="close">Close</a>
+        <div class="transfer-title">
+          <h2 id="vendorResetPasswordTitle">Reset Sky Trader Password</h2>
+        </div>
+        <div class="reset_con">
+          <dl class="login-panel">
+            <input type="hidden" id="rk" />
+            <input type="hidden" id="isFirstLogin" />
+            <dd>
+              <input
+                maxlength="8"
+                id="updatePassword"
+                class="form-control form-control-sm"
+                type="Password"
+                placeholder="New Sky Trader Password"
+              />
+            </dd>
+            <dd>
+              <input
+                maxlength="8"
+                id="updatePasswordConfirm"
+                class="form-control form-control-sm"
+                type="Password"
+                placeholder="New Sky Trader Password Confirm"
+              />
+            </dd>
+            <dd>
+              <input
+                maxlength="40"
+                id="loginPassword"
+                class="form-control form-control-sm"
+                type="Password"
+                placeholder="Your SKYEXCHANGE Password"
+              />
+            </dd>
+            <dd>
+              <a
+                id="vendorResetPassword"
+                class="btn-send btn btn-primary btn-sm"
+                >Reset Password</a
+              >
+            </dd>
+            <dd>
+              <p
+                id="resetVendorPasswordErrorMsg"
+                style="display: none"
+                class="error"
+              ></p>
+            </dd>
+          </dl>
+
+          <ul class="note">
+            <li>Password must have 6 to 8 alphanumeric without white space</li>
+            <li>Password cannot be the same as username/nickname</li>
+            <li>
+              The password must contain four character types: lowercase letters,
+              uppercase letters, numbers, and special characters (@, ! etc.).
+              For example, 1Ar@pqkj.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <!-- PAGE GRID -->
+  <div class="page">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="side-head">Sports</div>
+      <a class="side-item" href="#">All Sports</a>
+      <a class="side-item active" href="#">Horse Racing</a>
+
+      <a class="side-item gray" href="#">Common</a>
+      <a class="side-item" href="#">Horse Racing - Today’s Card</a>
+      <a class="side-item" href="#">ANTEPOST</a>
+      <a class="side-item" href="#">Australia</a>
+      <a class="side-item" href="#">France</a>
+      <a class="side-item" href="#">Ireland</a>
+      <a class="side-item" href="#">New Zealand</a>
+      <a class="side-item" href="#">South Africa</a>
+      <a class="side-item" href="#">UAE</a>
+      <a class="side-item" href="#">United Kingdom</a>
+      <a class="side-item" href="#">United States</a>
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <section class="content">
+      <!-- NEWS -->
+      <div class="news-bar">
+        <div class="news-left">🎤 <span>News</span></div>
+        <div class="news-scroll">
+          <div class="news-track">
+            <span>Horse Racing Updates • Bets Voided • Market Update • Horse
+              Racing Updates • Bets Voided • Market Update</span>
+            <span>Horse Racing Updates • Bets Voided • Market Update • Horse
+              Racing Updates • Bets Voided • Market Update</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 id="nextHeader" class="mobile-h3" style="margin-bottom: 0;">Next Horse Race
+      </h3>
+
+      <ul id="nextUpComing" class="upcoming-list">
+
+        <li id="upcoming_1.253526201" class="" style="">
+          <a
+            href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=12713050&amp;marketId=1.253526201&quot;,true)"><span
+              class="time">Kempton</span>18:22 DailyWin</a>
+        </li>
+        <li id="upcoming_1.253429823" class="" style="">
+          <a
+            href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=35211602&amp;marketId=1.253429823&quot;,true)"><span
+              class="time">2m Mdn Hrd</span>18:22 Kempton2nd</a>
+        </li>
+        <li id="upcomingWrap" class="upcoming-list-col3">
+
+          <h4>Coming Up
+          </h4>
+
+          <ul id="upcoming">
+
+            <li id="upcomingRaceTempLate" class="" style="display: none;">
+              <a href="#">
+                <span class="time">14:00</span>
+                Pakenham (AUS)
+              </a>
+            </li>
+
+            <li id="upcoming_1.253444990" class="" style="">
+              <a
+                href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=35212625&amp;marketId=1.253444990&quot;,true)"><span
+                  class="time">18:25</span>Cagnes-sur-Mer(FRA)</a>
+            </li>
+            <li id="upcoming_1.253526202" class="" style="">
+              <a
+                href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=12713050&amp;marketId=1.253526202&quot;,true)"><span
+                  class="time">18:32</span>DailyWin</a>
+            </li>
+            <li id="upcoming_1.253428852" class="" style="">
+              <a
+                href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=35211558&amp;marketId=1.253428852&quot;,true)"><span
+                  class="time">18:32</span>Southwell2nd</a>
+            </li>
+            <li id="upcoming_1.253526293" class="" style="">
+              <a
+                href="javascript:MobileMenuHandler.loadPage(&quot;fullMarket.jsp?eventType=7&amp;eventId=35219317&amp;marketId=1.253526293&quot;,true)"><span
+                  class="time">18:32</span>Southwell(RFC)</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="banner1"></div>
+
+      <div class="next-race">
+        <span><b>Next Horse Race</b></span>
+        <span class="chip">11:25 Taree(AUS)</span>
+        <span>R7 2000m Hcap</span>
+      </div>
+
+      <div class="next-links">
+        <span class="chip">Coming Up</span>
+        <a href="#">11:30 Terang(AUS)</a>
+        <a href="#">11:34 Kilcoy(AUS)</a>
+        <a href="#">11:37 Goulburn(AUS)</a>
+        <a href="#">11:39 Esperance(AUS)</a>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">Today</div>
+        <div class="tab">Tomorrow</div>
+        <div class="tab">Day After</div>
+      </div>
+
+      <!-- PANELS -->
+      <div class="panel">
+        <div class="panel-title">New Zealand <span>−</span></div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Omakau (NZL) 2nd Jan - Race 1</a>
+          <div class="times"><span class="time-box">11:09</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">South Africa <span>−</span></div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Omakau (NZL) 2nd Jan - Race 1</a>
+          <div class="times"><span class="time-box">11:09</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">France <span>−</span></div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Omakau (NZL) 2nd Jan - Race 1</a>
+          <div class="times"><span class="time-box">11:09</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Ireland <span>−</span></div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Omakau (NZL) 2nd Jan - Race 1</a>
+          <div class="times"><span class="time-box">11:09</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom: 100px;">
+        <div class="panel-title">Australia <span>−</span></div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Hobart (AUS) 2nd Jan - Race 1</a>
+          <div class="times">
+            <span class="time-box">11:17</span>
+            <a class="time-link" href="#">11:52</a>
+            <a class="time-link" href="#">12:30</a>
+            <a class="time-link" href="#">13:00</a>
+          </div>
+        </div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Taree (AUS) 2nd Jan - Race 2</a>
+          <div class="times">
+            <a class="time-link" href="#">11:25</a><a class="time-link" href="#">12:00</a>
+          </div>
+        </div>
+        <div class="panel-content">
+          <a href="javascript:void(0);" class="race-link">Terang (AUS) 2nd Jan - Race 3</a>
+          <div class="times"><a class="time-link" href="#">11:30</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BETSLIP -->
+    <aside class="betslip">
+      <div class="betslip-head">
+        <span>Bet Slip</span>
+        <span style="
+              border: 1px solid #fff;
+              width: 16px;
+              height: 16px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            ">−</span>
+      </div>
+      <div class="betslip-body">
+        Click on the odds to add selections to the betslip.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Luck07-frame -->
+   <div id="luckco7-pop" class="overlay" style="display: none;">
+	<div class="pop-wrap">
+		<h3>Notice</h3>
+		<div class="info-mainten">
+			<p id="pop-content">System is under maintenance.</p>
+		</div>
+		
+		<ul class="btn-list">
+			<li>
+				<a href="javascript:MobileMenuHandler.closeMiniGamePop()" class="btn-send ui-link">Confirm</a>
+			</li>
+		</ul>
+	</div>
+</div>
+  <div id="luckco7-frame-hide"
+    style="height: 100%; width: 100vw; position: fixed; bottom: 0px; z-index: 9997; background: transparent; display: none;"
+    onclick="MobileMenuHandler.minimumMiniGame();"></div>
+  <div id="luckco7-frame" class="luckco7-frame" style="z-index: 9998; height: 214px;">
+    <div id="lobbyHeader-container" style="display: flex; align-items: flex-end; overflow: hidden;">
+      <canvas id="lobbyHeader" class="lobby-header" width="684" height="54"></canvas>
+    </div>
+    <video id="luckco7-frame-loading" style="width: 100%; display: none;" autoplay="" loop="" muted="" playsinline="">
+      <source id="loading-source" src="../images/loading_BG.mp4" type="video/mp4">
+    </video>
+    <div id="header-iframe-border" style="background: linear-gradient(90deg, #eb4e4e 0%, #eb4e4e 74.09%, #d41b1b 100%);
+  			   height: 2px; margin-top: -2px;">
+    </div>
+    <div id="iframe-wrapper" style="background: rgba(50, 0, 0, 0.7);
+  		backdrop-filter: blur(5px);
+  		box-shadow: 0px -11px 50px 0px #85030380 inset;
+		height: 100%; width: 100%;">
+      <iframe id="miniGameIframe" name="miniGameIframe&quot;" scrolling="no"
+        src="https://api.luckco7.com/api/wallet/WICKETS/login?key=H8Vr7HemZMtnZ%2BnbFwEQS7HhlHAJl4%2FOZOlTes8oY%2Bg%3D&amp;userId=001ndtv9963&amp;extension1=%7B%22domain%22%3A%22%2Fskywxovmbe06%2Fapivendor%2FLUCKCO7%22%7D"
+        style="width: 100%; height: 100%; border: unset;
+			background-size: cover;">
+        #document (https://www.luckco7.com/?tt=ebc02af04b9246df04e936ad7c160652bbaac239#/)
+        <!DOCTYPE html>
+        <html lang="en"
+          class="canvas webgl supports csstransforms csstransforms3d avif apng webp no-jpeg2000 no-jpeg2000 webp-animation webp-alpha webp-lossless webp-alpha webp-animation webp-lossless">
+
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+          <title>Minigame</title>
+
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+          <link
+            href="https://fonts.googleapis.com/css2?family=Calistoga&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;family=Oxanium:wght@200..800&amp;family=Rubik:ital,wght@0,300..900;1,300..900&amp;display=swap"
+            rel="stylesheet">
+          <script type="module" crossorigin="" src="../js/assets/1.3.2-index.cbad28ea.js"></script>
+          <link rel="stylesheet" href="../css/assets/1.3.2-index.e3ab05a1.css">
+          <link rel="modulepreload" as="script" crossorigin="" href="../js/assets/1.3.2-Lobby.cb75c005.js">
+          <link rel="stylesheet" href="../css/assets/1.3.2-Lobby.877879bc.css">
+          <link rel="modulepreload" as="script" crossorigin="" href="../js/assets/1.3.2-useSendBet.60d096f5.js">
+          <link rel="stylesheet" href="../css/assets/1.3.2-useSendBet.51d9f186.css">
+          <link rel="modulepreload" as="script" crossorigin="" href="../js/assets/1.3.2-useSendBetStore.a4fe675d.js">
+          <link rel="modulepreload" as="script" crossorigin="" href="../js/assets/1.3.2-IconPinOff.df653532.js">
+          <link rel="modulepreload" as="script" crossorigin="" href="../js/assets/1.3.2-index.cbad28ea.js">
+        </head>
+
+        <body>
+          <div id="app" data-v-app="" style="left: 50%; transform: translate(-50%, 0px) scale(0.46);">
+            <div class="container" data-v-78accb52="" data-v-4f2dd19d="">
+              <div class="lobby" data-v-1b6a9913="" data-v-4f2dd19d="">
+                <div class="menu menu--on" data-v-f66c5dea="" data-v-1b6a9913="">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="154" height="466" viewBox="0 0 154 466" fill="none"
+                    class="menu__bg" data-v-f66c5dea="">
+                    <g filter="url(#filter0_di_1235_1842)">
+                      <mask id="path-1-outside-1_1235_1842" maskUnits="userSpaceOnUse" x="-18" y="0" width="161"
+                        height="469" fill="black">
+                        <rect fill="white" x="-18" width="161" height="469"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M101 1H-17V468H101V274H114C129.464 274 142 261.464 142 246V223C142 207.536 129.464 195 114 195H101V1Z">
+                        </path>
+                      </mask>
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M101 1H-17V468H101V274H114C129.464 274 142 261.464 142 246V223C142 207.536 129.464 195 114 195H101V1Z"
+                        fill="url(#paint0_linear_1235_1842)" shape-rendering="crispEdges"></path>
+                      <path
+                        d="M-17 1V0H-18V1H-17ZM101 1H102V0H101V1ZM-17 468H-18V469H-17V468ZM101 468V469H102V468H101ZM101 274V273H100V274H101ZM101 195H100V196H101V195ZM-17 2H101V0H-17V2ZM-16 468V1H-18V468H-16ZM101 467H-17V469H101V467ZM100 274V468H102V274H100ZM114 273H101V275H114V273ZM141 246C141 260.912 128.912 273 114 273V275C130.016 275 143 262.016 143 246H141ZM141 223V246H143V223H141ZM114 196C128.912 196 141 208.088 141 223H143C143 206.984 130.016 194 114 194V196ZM101 196H114V194H101V196ZM100 1V195H102V1H100Z"
+                        fill="#FF3939" fill-opacity="0.77" mask="url(#path-1-outside-1_1235_1842)"></path>
+                    </g>
+                    <defs>
+                      <filter id="filter0_di_1235_1842" x="-28" y="-10" width="181" height="489"
+                        filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                          result="hardAlpha"></feColorMatrix>
+                        <feOffset></feOffset>
+                        <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+                        <feComposite in2="hardAlpha" operator="out"></feComposite>
+                        <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.11888 0 0 0 0 0.11888 0 0 0 0.6 0">
+                        </feColorMatrix>
+                        <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1235_1842"></feBlend>
+                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1235_1842" result="shape">
+                        </feBlend>
+                        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                          result="hardAlpha"></feColorMatrix>
+                        <feOffset></feOffset>
+                        <feGaussianBlur stdDeviation="5"></feGaussianBlur>
+                        <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"></feComposite>
+                        <feColorMatrix type="matrix"
+                          values="0 0 0 0 0.975326 0 0 0 0 0.287359 0 0 0 0 0.287359 0 0 0 0.6 0"></feColorMatrix>
+                        <feBlend mode="normal" in2="shape" result="effect2_innerShadow_1235_1842"></feBlend>
+                      </filter>
+                      <linearGradient id="paint0_linear_1235_1842" x1="62.5" y1="1" x2="62.5" y2="468"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#F35151"></stop>
+                        <stop offset="1" stop-color="#D31919"></stop>
+                      </linearGradient>
+                    </defs>
+                  </svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="205" viewBox="0 0 20 205" fill="none"
+                    class="menu__bg__helper" data-v-f66c5dea="">
+                    <rect x="-104" y="6" width="123.612" height="193.56" rx="30" fill="url(#paint0_linear_2607_123)">
+                    </rect>
+                    <defs>
+                      <linearGradient id="paint0_linear_2607_123" x1="-42.1941" y1="6" x2="-42.1941" y2="199.56"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#F35151"></stop>
+                        <stop offset="1" stop-color="#D31919"></stop>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="tab__bg tab__bg--0" data-v-f66c5dea=""></div>
+                  <div class="tab bg-white" data-v-f4f16166="" data-v-f66c5dea="">
+                    <div class="tab__inner" data-v-f4f16166=""><svg class="icon" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 32 32" fill="none" data-v-f4f16166="">
+                        <g id="iconHome 1" clip-path="url(#clip0_623_4894)" data-v-f4f16166="">
+                          <path id="Vector"
+                            d="M31.2078 13.047L18.8152 2.98888C17.1904 1.67037 14.8219 1.67037 13.197 2.98888L0.79189 13.047C-0.782966 14.3231 0.148199 16.8029 2.20426 16.8029H3.32916V27.8831C3.32916 29.0504 4.31032 30 5.51646 30H11.7846V22.839C11.7846 20.583 13.672 18.7565 16.003 18.7565C18.334 18.7565 20.2214 20.583 20.2214 22.839V29.994H26.4895C27.6957 29.994 28.6768 29.0444 28.6768 27.8771V16.8029H29.8017C31.8515 16.8029 32.7827 14.3231 31.2078 13.047Z"
+                            fill="#D92626" data-v-f4f16166=""></path>
+                        </g>
+                        <defs data-v-f4f16166="">
+                          <clipPath id="clip0_623_4894" data-v-f4f16166="">
+                            <rect width="32" height="32" fill="white" data-v-f4f16166=""></rect>
+                          </clipPath>
+                        </defs>
+                      </svg><!--v-if--><!--v-if--><!--v-if-->
+                      <div class="tab__name color-red" data-v-f4f16166="">home</div>
+                    </div>
+                  </div>
+                  <div class="tab bg-transparent" data-v-f4f16166="" data-v-f66c5dea="">
+                    <div class="tab__inner" data-v-f4f16166=""><!--v-if--><!--v-if--><svg class="icon"
+                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-v-f4f16166="">
+                        <g id="iconFav" data-v-f4f16166="">
+                          <path id="Vector"
+                            d="M29.2978 14.7517C30.2916 13.7592 29.7351 12.052 28.3437 11.8535L21.6653 10.9007C21.1087 10.8212 20.6317 10.4639 20.3932 9.98751L17.4117 3.95284C16.7757 2.68239 14.9868 2.68239 14.3905 3.95284L11.4091 9.98751C11.1705 10.5036 10.6935 10.8212 10.137 10.9007L3.45851 11.8535C2.06716 12.052 1.51062 13.7592 2.50444 14.7517L7.31452 19.4762C7.71205 19.8733 7.91081 20.4291 7.79155 20.9849L6.63872 27.6151C6.43996 29.0047 7.91081 30.0369 9.14315 29.4017L15.1061 26.2652C15.5831 25.9873 16.1794 25.9873 16.6962 26.2652L22.6591 29.4017C23.8914 30.0369 25.3623 29.0047 25.1237 27.6151L23.9709 20.9849C23.8914 20.4291 24.0504 19.8733 24.4479 19.4762L29.2978 14.7517Z"
+                            fill="white" data-v-f4f16166=""></path>
+                        </g>
+                      </svg><!--v-if-->
+                      <div class="tab__name color-white" data-v-f4f16166="">fav</div>
+                    </div>
+                  </div>
+                  <div class="tab bg-transparent" data-v-f4f16166="" data-v-f66c5dea="">
+                    <div class="tab__inner" data-v-f4f16166=""><!--v-if--><!--v-if--><!--v-if--><svg class="icon"
+                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-v-f4f16166="">
+                        <g id="iconRecent" data-v-f4f16166="">
+                          <path id="Vector" fill-rule="evenodd" clip-rule="evenodd"
+                            d="M18.165 3.47656C23.3181 4.21272 27.735 7.78831 29.3125 12.7836C30.8899 17.7263 29.4176 23.3001 25.6843 26.9282C21.8984 30.4513 16.2195 31.5029 11.3819 29.5048C6.59694 27.5066 3.33684 22.932 3.02135 17.7263C2.70585 12.2052 5.91337 6.94699 10.9087 4.68596C11.4345 4.42304 12.0129 4.52821 12.3284 5.05403C12.5913 5.47469 12.4862 6.26342 11.9603 6.47375C7.17534 8.6822 4.23074 13.9404 5.33497 19.1987C6.17628 23.4052 9.3838 26.8757 13.5904 27.9799C17.8495 29.0841 22.4242 27.6118 25.2636 24.2465C28.1031 20.9339 28.7341 15.9911 26.8411 12.0475C25.1585 8.57704 21.8458 6.21084 18.1124 5.63244V5.79018V5.84276C18.1124 6.68408 16.9031 7.2099 16.3247 6.52633C16.0709 6.27262 15.8422 5.99393 15.6213 5.7247C15.5216 5.60333 15.4236 5.48389 15.3256 5.36952C15.2677 5.28851 15.2073 5.2126 15.1483 5.13841C14.9391 4.87553 14.7472 4.63438 14.7472 4.2653C14.7472 4.05497 14.7998 3.84464 14.9049 3.68689C14.9668 3.59402 15.0652 3.51938 15.1678 3.4415C15.2395 3.3871 15.3133 3.33111 15.3782 3.26623L16.4824 2.31975C16.8505 2.00426 17.2711 1.8991 17.6918 2.10943C18.0073 2.26717 18.2702 2.63525 18.2702 3.05591C18.2702 3.16107 18.2176 3.31882 18.165 3.47656ZM16.4298 26.4552C11.1716 26.4552 6.85986 22.196 6.85986 16.8852C6.85986 11.5744 11.119 7.2627 16.4298 7.2627C21.7406 7.2627 25.9998 11.5744 25.9998 16.8852C25.9998 22.1435 21.6881 26.4552 16.4298 26.4552ZM15.3782 11.2589V16.3594V17.0956C15.3782 17.674 15.8514 18.1472 16.4298 18.1472H20.5312C21.0571 18.1472 21.5829 17.674 21.5829 17.0956C21.5829 16.5172 21.1096 16.0439 20.5312 16.0439H17.4815V11.9951V11.2589C17.4815 10.7331 17.0082 10.2073 16.4298 10.2073C15.8514 10.2073 15.3782 10.6805 15.3782 11.2589Z"
+                            fill="white" data-v-f4f16166=""></path>
+                        </g>
+                      </svg>
+                      <div class="tab__name color-white" data-v-f4f16166="">recent</div>
+                    </div>
+                  </div>
+                  <div class="arrow__click-area" data-v-f66c5dea=""><svg xmlns="http://www.w3.org/2000/svg" width="10"
+                      height="15" viewBox="0 0 10 15" fill="none" class="arrow arrow__left" data-v-f66c5dea="">
+                      <path
+                        d="M1.87667 14.7323L9.60314 8.33347C9.72761 8.23033 9.82753 8.10238 9.89603 7.95841C9.96453 7.81444 10 7.65786 10 7.4994C10 7.34094 9.96453 7.18435 9.89603 7.04038C9.82753 6.89641 9.72761 6.76847 9.60314 6.66533L1.87667 0.266519C1.13917 -0.344155 -5.79106e-07 0.162147 -5.4248e-07 1.10059L-4.29305e-08 13.9C-6.30398e-09 14.8385 1.13917 15.3448 1.87667 14.7323Z"
+                        fill="white"></path>
+                    </svg></div>
+                </div>
+                <div class="shadow" data-v-1b6a9913=""></div>
+                <div class="swiper swiper-initialized swiper-horizontal swiper-free-mode" data-v-1b6a9913="">
+                  <!----><!---->
+                  <div
+                    class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal">
+                    <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span
+                      class="swiper-pagination-bullet"></span></div>
+                  <div class="swiper-wrapper" style="transition-duration: 300ms;">
+                    <div class="swiper-slide swiper-slide-active" data-v-1b6a9913="">
+                      <div class="slide__item" data-v-1b6a9913=""><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/cricket-crash-enter.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/cricket-crash-enter.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/andarbahar-enter_2.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/andarbahar-enter_2.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/coin-enter.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/coin-enter.png" width="158"
+                                height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/7up7down-enter_3.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/7up7down-enter_3.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/rocket-enter_1.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/rocket-enter_1.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/dragon-tiger-enter.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/dragon-tiger-enter.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span></div>
+                    </div>
+                    <div class="swiper-slide swiper-slide-next" data-v-1b6a9913="">
+                      <div class="slide__item" data-v-1b6a9913=""><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/ghost-enter_1.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/ghost-enter_1.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/red-blue-duel-enter.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/red-blue-duel-enter.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/beer-enter_1.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/beer-enter_1.png" width="158"
+                                height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913=""><svg
+                              xmlns="http://www.w3.org/2000/svg" width="36" height="40" viewBox="0 0 36 40" fill="none"
+                              class="pin" data-v-01dfe566="">
+                              <path d="M36 40L18 30.8578L0 40V0H36V40Z" fill="#FCFCFC"></path>
+                              <path
+                                d="M26.6915 13.0704C27.2992 12.4732 26.9589 11.4461 26.1082 11.3267L22.0245 10.7534C21.6842 10.7056 21.3925 10.4907 21.2467 10.204L19.4237 6.57328C19.0347 5.80891 17.9409 5.80891 17.5763 6.57328L15.7533 10.204C15.6074 10.5145 15.3157 10.7056 14.9754 10.7534L10.8918 11.3267C10.0411 11.4461 9.70077 12.4732 10.3084 13.0704L13.2496 15.9129C13.4927 16.1518 13.6142 16.4862 13.5413 16.8206L12.8364 20.8097C12.7148 21.6457 13.6142 22.2668 14.3677 21.8846L18.0138 19.9975C18.3055 19.8303 18.6701 19.8303 18.9861 19.9975L22.6322 21.8846C23.3857 22.2668 24.2851 21.6457 24.1393 20.8097L23.4344 16.8206C23.3857 16.4862 23.483 16.1518 23.726 15.9129L26.6915 13.0704Z"
+                                fill="#020202" fill-opacity="0.5"></path>
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18 27L36 36.1422V40.1422L18 31L0 40.1422V36.1422L18 27Z" fill="#484848"></path>
+                            </svg><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/roulette-enter_1.webp" type="image/webp"
+                                data-v-e6a68cb8=""><img class="" src="/images/common/lobby/roulette-enter_1.png"
+                                width="158" height="180" alt="" data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span><span class="slide__item__pair" data-v-1b6a9913="">
+                          <div class="wrapper" data-v-01dfe566="" data-v-1b6a9913="">
+                            <!--v-if--><!--v-if--><!--v-if--><!--v-if-->
+                            <picture class="pictureClass game__img" data-v-e6a68cb8="" data-v-01dfe566="">
+                              <source srcset="/images/common/lobby/coming_1.webp" type="image/webp" data-v-e6a68cb8="">
+                              <img class="" src="/images/common/lobby/coming_1.png" width="158" height="180" alt=""
+                                data-v-e6a68cb8="">
+                            </picture>
+                          </div>
+                        </span></div>
+                    </div>
+                  </div>
+                </div><!--v-if-->
+              </div>
+            </div>
+          </div>
+          <!-- <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script> -->
+          <script type="module" src="/collector-v2.min.js"></script>
+
+
+
+        </body>
+
+        </html>
+      </iframe>
+
+    </div>
+  </div>
+  <!-- Mobile Bottom Navigation -->
+
+ <nav class="nav-mobile">
+	<ul class="mini-lobby">
+		
+		<li id="mini" class="main-nav">
+			<a href="#" class="ui-link">
+				<img class="icon-promote" src="../images/promot.svg" alt="mini">
+			</a>
+		</li>
+		
+		
+		
+		<li id="sports" class="select"><a href="sports.html" neua="Sports" class="ui-link"><img class="icon-sports" src="../images/transparent.gif">Sports
+		</a></li>
+		
+		
+		<li id="inPlay"><a href="in-play.html" neua="In-Play" class="ui-link"><img class="icon-inplay" src="../images/transparent.gif">In-Play
+		</a></li>
+		
+		
+		
+		<li id="home" class=""><a href="index.html" neua="Home" class="ui-link"><img class="icon-home" src="../images/transparent.gif">Home
+		</a></li>
+		
+		
+		
+		<li id="multiMarket"><a href="multi-markets.html" neua="Multi Markets" class="ui-link"><img class="icon-pin" src="../images/transparent.gif">Multi Markets
+		</a></li>
+		<li id="account"><a href="account.html" class="ui-link"><img class="icon-account" src="../images/transparent.gif">Account
+		</a></li>
+	</ul>
+</nav>
+  <!-- Mobile Bottom Navigation End-->
+
+  <script>
+    document.getElementById("sw").onclick = () =>
+      document.getElementById("sw").classList.toggle("on");
+  </script>
+  <script>
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Handler for sidebar items
+      const sidebar = document.querySelector(".sidebar");
+      if (sidebar) {
+        sidebar.addEventListener("click", function (e) {
+          const sideItem = e.target.closest(".side-item");
+          if (sideItem && !sideItem.classList.contains("gray")) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            // Remove any existing match odds
+            const existingOdds =
+              document.querySelectorAll(".side-match-odds");
+            existingOdds.forEach(function (tab) {
+              tab.remove();
+            });
+
+            // Remove active class from all side items
+            const allSideItems = document.querySelectorAll(".side-item");
+            allSideItems.forEach(function (item) {
+              item.classList.remove("side-item-active");
+            });
+
+            // Add active class to clicked item
+            sideItem.classList.add("side-item-active");
+
+            // Create Match Odds link after the sidebar item
+            const matchOddsLink = document.createElement("a");
+            matchOddsLink.className = "side-match-odds";
+            matchOddsLink.href = "javascript:void(0);";
+            matchOddsLink.textContent = "● Match Odds";
+            matchOddsLink.style.cssText = `
+                display: block;
+                padding: 8px 10px;
+                color: #1678c2;
+                text-decoration: none;
+                font-size: 12px;
+                margin-left: 0px;
+                cursor: pointer;
+                font-weight: 700;
+                background: #f9f9f9;
+              `;
+
+            matchOddsLink.addEventListener("click", function (e2) {
+              e2.preventDefault();
+              e2.stopPropagation();
+              window.location.href = "full-market-horse-racings.html";
+              return false;
+            });
+
+            sideItem.parentNode.insertBefore(
+              matchOddsLink,
+              sideItem.nextSibling,
+            );
+            return false;
+          }
+        });
+      }
+
+      // Handler for race links in content
+      const contentSection = document.querySelector(".content");
+      if (contentSection) {
+        contentSection.addEventListener("click", function (e) {
+          // Check if Match Odds link was clicked
+          if (
+            e.target.classList &&
+            e.target.classList.contains("race-match-odds")
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = "full-market-horse-racings.html";
+            return false;
+          }
+
+          // Check if race link was clicked
+          const raceLink = e.target.closest(".race-link");
+          if (raceLink) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            // Remove any existing match odds link from previous race
+            const existingOdds =
+              document.querySelectorAll(".race-match-odds");
+            existingOdds.forEach(function (tab) {
+              tab.remove();
+            });
+
+            // Remove active class from all race links
+            const allRaceLinks = document.querySelectorAll(".race-link");
+            allRaceLinks.forEach(function (item) {
+              item.classList.remove("race-link--active");
+            });
+
+            // Add active class to clicked race
+            raceLink.classList.add("race-link--active");
+
+            // Create Match Odds link after the clicked race
+            const matchOddsLink = document.createElement("a");
+            matchOddsLink.className = "race-match-odds";
+            matchOddsLink.href = "javascript:void(0);";
+            matchOddsLink.textContent = "● Match Odds";
+            matchOddsLink.style.cssText = `
+                display: block;
+                padding: 8px 10px;
+                color: #1678c2;
+                text-decoration: none;
+                font-size: 12px;
+                margin-left: 0px;
+                cursor: pointer;
+                font-weight: 700;
+              `;
+
+            matchOddsLink.addEventListener("click", function (e2) {
+              e2.preventDefault();
+              e2.stopPropagation();
+              window.location.href = "full-market-horse-racings.html";
+              return false;
+            });
+
+            // Insert after the race link
+            raceLink.parentNode.insertBefore(
+              matchOddsLink,
+              raceLink.nextSibling,
+            );
+
+            return false;
+          }
+        });
+      }
+    });
+
+    // Highlight active menu item based on current page
+    const currentPage =
+      window.location.pathname.split("/").pop() || "index.html";
+    const menuLinks = document.querySelectorAll(".menu a");
+    menuLinks.forEach(function (link) {
+      link.classList.remove("active-menu");
+      const href = link.getAttribute("href");
+      if (
+        href &&
+        (href.includes(currentPage) ||
+          (currentPage === "" && href === "index.html"))
+      ) {
+        link.classList.add("active-menu");
+      }
+    });
+  </script>
+
+  <script>
+    /* Account Popup Toggle */
+    document.addEventListener("DOMContentLoaded", function () {
+      var accountBtn = document.getElementById("accountPopup");
+      var accountMenu = document.getElementById("account_pop");
+
+      if (accountBtn && accountMenu) {
+        accountBtn.addEventListener("click", function (e) {
+          e.stopPropagation(); // Prevent document click from closing it immediately
+          if (accountMenu.style.display === "none" || accountMenu.style.display === "") {
+            accountMenu.style.display = "block";
+          } else {
+            accountMenu.style.display = "none";
+          }
+        });
+
+        // Close when clicking outside
+        document.addEventListener("click", function (e) {
+          if (accountMenu.style.display === "block" && !accountMenu.contains(e.target) && e.target !== accountBtn) {
+            accountMenu.style.display = "none";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

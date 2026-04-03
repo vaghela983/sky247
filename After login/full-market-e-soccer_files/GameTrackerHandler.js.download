@@ -1,0 +1,5 @@
+"undefined"==typeof GameTrackerHandler&&(GameTrackerHandler={});
+(function(){GameTrackerHandler.init=function(a,b,c,d){GameTrackerHandler.isEnableGameTracker(a)?(GameTrackerHandler.appendIframe(a,d),PageConfig.isComputer?MultiMarketsHandler.appendLiveMatchTrackerPin(a,b,c):MobileMultiMarketsHandler.appendLiveMatchTrackerPin(a,b,c)):PageConfig.hasGameTracker=!1};GameTrackerHandler.update=function(a,b){(null!=b&&b!=PageConfig.gameTrackerId||0==PageConfig.gameTrackerId.length)&&GameTrackerHandler.appendIframe(a,b)};GameTrackerHandler.appendIframe=function(a,b){let c=
+`https://gsm-widgets.betstream.betgenius.com/multisportgametracker?productName=rwb-light&fixtureId=${b}`;if(EventType.CRICKET.unique()==a||EventType.VIRTUAL_CRICKET.unique()==a)c=`https://gsm-widgets.betstream.betgenius.com/3pwidgets/3pcricket?productName=${"rwb-light"}&fixtureId=${b}`;$j("#gameTrakerIframe").attr("src",c)};GameTrackerHandler.isEnableGameTracker=function(a){return PageConfig.ENABLE_GS_GAME_TRACKER&&0!=PageConfig.geniusSportApiSiteEventId.length?EventType.CRICKET.unique()==a||EventType.VIRTUAL_CRICKET.unique()==
+a||EventType.TENNIS.unique()==a||EventType.SOCCER.unique()==a:!1}})();
+

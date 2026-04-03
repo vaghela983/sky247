@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky247 Login</title>
+    <link rel="stylesheet" href="./css/style-login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .close-btn {
+        position: absolute;
+        margin-top: 0;
+        margin-left: 0;
+        width: 20px;
+        height: 20px;
+        font-size: 0;
+        background-color: #fff;
+        text-indent: -99999px;
+        background-image: url('data:image/svg+xml,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M17 0a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3h14Zm-3.014 5L10 8.986 6.014 5 5 6.014 8.986 10 5 13.986 6.014 15 10 11.014 13.986 15 15 13.986 11.014 10 15 6.014 13.986 5Z" fill="%23000" fill-rule="evenodd"/></svg>');
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-container">
+      <header class="header-section">
+        <a
+            id="close"
+            style="cursor: pointer"
+            class="close-btn"
+            onclick="javascript: LoginHandler.hideLoginBox('loginBox');"
+          ></a>
+        <!-- <button class="close-btn">
+          
+          <i class="fa-solid fa-xmark"></i>
+        </button> -->
+        <div class="logo-container">
+          <img
+            src="./images/logo.png" width="170px"
+            alt="Sky247 Logo"
+            class="logo-img"
+          />
+        </div>
+      </header>
+
+      <main class="content-section">
+        <form class="login-form">
+          <input type="text" placeholder="Username" class="form-input" />
+          <input type="password" placeholder="Password" class="form-input" />
+          <div class="validation-input-wrapper">
+            <input
+              type="text"
+              placeholder="Validation Code"
+              class="form-input"
+            />
+            <span class="captcha-code">7594</span>
+          </div>
+
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a> |
+          <a href="#">Terms and Conditions</a> |
+          <a href="#">Rules and Regulations</a> | <a href="#">KYC</a> |
+          <a href="#">Responsible Gaming</a> | <a href="#">About Us</a> |
+          <a href="#">Self-Exclusion Policy</a> |
+          <a href="#">Underage Policy</a>
+        </div>
+
+        <div class="support-section">
+          <div class="support-card full-width">
+            <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
+            <div class="support-text">
+              <span>Customer support1</span>
+              <span class="separator">|</span>
+              <span>support2</span>
+            </div>
+          </div>
+
+          <div class="support-card full-width">
+            <div class="icon-circle"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="support-text">
+              <span>WhatsApp 3</span>
+              <span class="separator">|</span>
+              <span>WhatsApp 4</span>
+            </div>
+          </div>
+
+          <!-- Spacer for visual match -->
+          <div class="spacer-bar"></div>
+
+          <div class="support-grid">
+            <div class="support-card small">
+              <i class="fa-brands fa-skype"></i>
+              <span>Skype</span>
+            </div>
+            <div class="support-card small">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Email</span>
+            </div>
+            <div class="support-card small">
+              <i class="fa-brands fa-instagram"></i>
+              <span>Sky247india</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bottom-support-bar">
+        <div class="support-bar-content">
+          <i class="fa-solid fa-headset"></i>
+          <span>Customer support1</span>
+          <span class="separator">|</span>
+          <span>support2</span>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const closeBtn = document.querySelector(".close-btn");
+
+        closeBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          // If page has history, go back
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            // If opened via window.open()
+            window.close();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

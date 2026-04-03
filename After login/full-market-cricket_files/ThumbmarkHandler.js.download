@@ -1,0 +1,4 @@
+"undefined"==typeof ThumbmarkHandler&&(ThumbmarkHandler={});
+(function(){ThumbmarkHandler.init=async function(){if(PageConfig.ENABLE_THUMBMARK_JS)try{"undefined"==typeof PageConfig.Thumbmark&&(PageConfig.Thumbmark={});const a=await (new ThumbmarkJS.Thumbmark).get(),f={fingerprint:"thumbmark",fingerprintCanvas:"components.canvas.commonPixelsHash",fingerprintWebGL:"components.webgl.commonPixelsHash",audio:"components.audio",fonts:"components.fonts",hardware:"components.hardware",locales:"components.locales",math:"components.math",permissions:"components.permissions",
+plugins:"components.plugins",screen:"components.screen",system:"components.system",thumbmarkjsVersion:"version"};function g(b,c){return c.split(".").reduce((d,e)=>d&&void 0!==d[e]?d[e]:null,b)}for(const [b,c]of Object.entries(f))PageConfig.Thumbmark[b]=g(a,c)}catch(a){console.error("ThumbmarkHandler error:",a)}}})();
+

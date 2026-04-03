@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky247 Signup</title>
+
+    <link rel="stylesheet" href="../login/style-login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="mobile-container">
+      <!-- HEADER SECTION  -->
+      <header class="header-section">
+        <button class="close-btn" id="closeSignup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="logo-container">
+          <img src="logo.png" width="170px" alt="Sky247 Logo" class="logo-img" />
+        </div>
+      </header>
+
+      <!-- CONTENT SECTION -->
+      <main class="content-section">
+        <form class="login-form" id="signupForm">
+          <input
+            type="text"
+            placeholder="Username"
+            class="form-input"
+            required
+          />
+
+          <div class="validation-input-wrapper">
+            <input
+              type="password"
+              placeholder="Password"
+              class="form-input"
+              id="signupPassword"
+              required
+            />
+            <span
+              class="captcha-code"
+              id="togglePass"
+              style="cursor: pointer; color: #ff7a00"
+              >Show</span
+            >
+          </div>
+
+          <p
+            style="
+              font-size: 12px;
+              font-weight: 900;
+              color: #ff5100;
+              margin-top: -8px;
+            "
+          >
+            (Must be contained alphanumeric and more than 6 letters)
+          </p>
+
+          <input
+            type="text"
+            placeholder="Mobile No."
+            class="form-input"
+            required
+          />
+          <input
+            type="text"
+            placeholder="One Time Password (OTP)"
+            class="form-input"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Enter Promo code"
+            class="form-input"
+          />
+
+          <!-- Button row -->
+          <button type="submit" class="login-btn">Signup</button>
+
+          <button
+            type="button"
+            class="login-btn"
+            id="goLogin"
+            style="margin-top: 10px"
+          >
+            Login
+          </button>
+        </form>
+
+        <!-- Footer Links (optional) -->
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a> |
+          <a href="#">Terms and Conditions</a> |
+          <a href="#">Rules and Regulations</a> | <a href="#">KYC</a> |
+          <a href="#">Responsible Gaming</a> | <a href="#">About Us</a> |
+          <a href="#">Self-Exclusion Policy</a> |
+          <a href="#">Underage Policy</a>
+        </div>
+      </main>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Close button
+        document
+          .getElementById("closeSignup")
+          .addEventListener("click", function () {
+            window.history.back();
+          });
+
+        /* document
+          .getElementById("closeSignup")
+          .addEventListener("click", function () {
+            window.location.href = "../index.html";
+          });*/
+
+        // Toggle password show/hide
+        document
+          .getElementById("togglePass")
+          .addEventListener("click", function () {
+            let passInput = document.getElementById("signupPassword");
+            if (passInput.type === "password") {
+              passInput.type = "text";
+              this.innerText = "Hide";
+            } else {
+              passInput.type = "password";
+              this.innerText = "Show";
+            }
+          });
+
+        // Go to login page
+        document
+          .getElementById("goLogin")
+          .addEventListener("click", function () {
+            window.location.href = "login.html";
+          });
+
+        // Signup form submit (demo only)
+        document
+          .getElementById("signupForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Signup Successful (Demo)!");
+            window.location.href = "after-login.html"; // change if needed
+          });
+      });
+    </script>
+  </body>
+</html>
